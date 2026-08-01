@@ -1,0 +1,9 @@
+construct,conformer,job_id,distance,ph,dynamic,n_ph_points,n_residues_per_ph
+WT_full,c0001,b9f1106e4051766,10,True,,11,[140]
+WT_full,c0073,cc8087af9375a4f,10,True,,11,[140]
+WT_full,c0145,60f6b6de5e008d3,10,True,,11,[140]
+WT_full,c0217,819154b0a5f7e9,10,True,,11,[140]
+WT_full,c0289,5457ed88ba17862,10,True,,11,[140]
+WT_full,c0361,72a9e4fc171f3f2,10,True,,11,[140]
+WT_full,c0433,9c92c52edb5ec76,10,True,,11,[140]
+WT_full,c0505,2e2944640917162,10,True,,11,[140]

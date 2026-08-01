@@ -1,0 +1,43 @@
+{
+  "script_version": "v2.2",
+  "base": "https://biocomp.chem.uw.edu.pl/A3D2",
+  "ph": false,
+  "ph_value": null,
+  "foldx": false,
+  "dynamic": false,
+  "distance": 10,
+  "submitted_utc": "2026-07-29T07:25:40Z",
+  "indir": "/Users/evamoon/Desktop/asyn_project/01_constructs/A53T_full",
+  "jobs": {
+    "asyn_A53T_full_c0001": "3dc06a80646a22a",
+    "asyn_A53T_full_c0025": "8c58eb433aea0ab",
+    "asyn_A53T_full_c0049": "14f793cf6c96ae4",
+    "asyn_A53T_full_c0073": "5892b6e489c092a",
+    "asyn_A53T_full_c0097": "76d7241e795b943",
+    "asyn_A53T_full_c0121": "1f8b24cca0776f1",
+    "asyn_A53T_full_c0145": "ec087fdfe7c66d6",
+    "asyn_A53T_full_c0169": "a117b63079b9f92",
+    "asyn_A53T_full_c0193": "efdc87b47476e0e",
+    "asyn_A53T_full_c0217": "1f469fdaa9c1cf1",
+    "asyn_A53T_full_c0241": "cc603615de019d1",
+    "asyn_A53T_full_c0265": "337e6d470c83d5a",
+    "asyn_A53T_full_c0289": "9584cf2d2a95660",
+    "asyn_A53T_full_c0313": "5ce033ee102397",
+    "asyn_A53T_full_c0337": "ca3fabc59d4cf6e",
+    "asyn_A53T_full_c0361": "b93ed55004114d6",
+    "asyn_A53T_full_c0385": "b1901685413ec00",
+    "asyn_A53T_full_c0409": "f9c2c676ae875f8",
+    "asyn_A53T_full_c0433": "ce5d28adb5869e1",
+    "asyn_A53T_full_c0457": "4ff4a8dc469c6a6",
+    "asyn_A53T_full_c0481": "ad5a25d0567bb94",
+    "asyn_A53T_full_c0505": "25b2ab5003c6294",
+    "asyn_A53T_full_c0529": "f01f55843365b89",
+    "asyn_A53T_full_c0553": "5b4e3aa777546b6"
+  },
+  "applied_settings": {
+    "aggregation_distance": 10,
+    "stability_calculations": 0,
+    "dynamic_mode": 0,
+    "mutation_mode": 0
+  }
+}

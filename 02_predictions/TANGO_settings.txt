@@ -1,0 +1,12 @@
+TANGO run settings (protocol B3)
+executable: /Applications/tango2_3_1
+fasta: 00_ensemble/P37840.fasta
+te = 310
+io = 0.15
+nt = N
+ct = N
+tf = 0
+stab = 0
+ph = 7.4, 5.0
+conc = unset (tool default, identical for all constructs)
+termini: BOTH FREE for all four constructs (nt=N, ct=N)

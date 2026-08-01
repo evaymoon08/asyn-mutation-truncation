@@ -1,0 +1,43 @@
+{
+  "script_version": "v2.2",
+  "base": "https://biocomp.chem.uw.edu.pl/A3D2",
+  "ph": false,
+  "ph_value": null,
+  "foldx": false,
+  "dynamic": false,
+  "distance": 10,
+  "submitted_utc": "2026-07-29T07:20:14Z",
+  "indir": "/Users/evamoon/Desktop/asyn_project/01_constructs/WT_full",
+  "jobs": {
+    "asyn_WT_full_c0001": "b475a755052491e",
+    "asyn_WT_full_c0025": "ca49d3a57feef42",
+    "asyn_WT_full_c0049": "84ce77bdc77438e",
+    "asyn_WT_full_c0073": "390b1777206838",
+    "asyn_WT_full_c0097": "ff5fdc261dcaba5",
+    "asyn_WT_full_c0121": "fa270c5610f039a",
+    "asyn_WT_full_c0145": "535786873578bb1",
+    "asyn_WT_full_c0169": "7ec75e469acf35b",
+    "asyn_WT_full_c0193": "d5cce3095467662",
+    "asyn_WT_full_c0217": "f365143b5367dbf",
+    "asyn_WT_full_c0241": "fd310d02b3058e0",
+    "asyn_WT_full_c0265": "409b02db3f057b7",
+    "asyn_WT_full_c0289": "719bfb68187f127",
+    "asyn_WT_full_c0313": "59f41f2041b4cd",
+    "asyn_WT_full_c0337": "c5afaaedc289012",
+    "asyn_WT_full_c0361": "7b3fa9466fb7b89",
+    "asyn_WT_full_c0385": "b1200165481250d",
+    "asyn_WT_full_c0409": "d1e878f1065a33d",
+    "asyn_WT_full_c0433": "1841d760d40aab2",
+    "asyn_WT_full_c0457": "3fccb3474294681",
+    "asyn_WT_full_c0481": "b518066ac6c289f",
+    "asyn_WT_full_c0505": "1620a0f5883b024",
+    "asyn_WT_full_c0529": "ba4d4207157d84a",
+    "asyn_WT_full_c0553": "5ced3cf58bc05c2"
+  },
+  "applied_settings": {
+    "aggregation_distance": 10,
+    "stability_calculations": 0,
+    "dynamic_mode": 0,
+    "mutation_mode": 0
+  }
+}

@@ -1,0 +1,54 @@
+==========================================================================
+PHASE C - shared-window analysis
+shared window 1-103   primary readout A3D mean over 45-95   n = 24 conformers
+==========================================================================
+
+[1] PRE-REGISTERED PRIMARY READOUT - A3D mean over 45-95, per conformer
+  WT_full      mean +0.0562   SD 0.1159   range [-0.2138, +0.2449]
+  A53T_full    mean +0.0498   SD 0.1146   range [-0.2223, +0.2362]
+  WT_1-103     mean +0.0622   SD 0.1136   range [-0.1828, +0.2449]
+  A53T_1-103   mean +0.0550   SD 0.1131   range [-0.1913, +0.2362]
+
+[2] PAIRED PER-CONFORMER CONTRASTS (protocol 5.4)
+  mutation effect, full-length       median -0.0071  IQR [-0.0082, -0.0043]  range [-0.0249, +0.0036]  sign 20/24 (83%)
+  mutation effect, truncated         median -0.0071  IQR [-0.0082, -0.0052]  range [-0.0249, +0.0036]  sign 21/24 (88%)
+  truncation effect, WT              median +0.0000  IQR [+0.0000, +0.0081]  range [-0.1040, +0.1168]  sign 5/24 (21%)
+  truncation effect, A53T            median +0.0000  IQR [-0.0013, +0.0081]  range [-0.1040, +0.1115]  sign 7/24 (29%)
+  INTERACTION contrast I = D_trunc - D_full median +0.0000  IQR [-0.0000, +0.0000]  range [-0.0069, +0.0000]  sign 6/24 (25%)
+
+[3] SENSITIVITY - primary readout recomputed over 45-90 (truncation-boundary check)
+  mutation effect, full-length       median -0.0078  IQR [-0.0090, -0.0048]  range [-0.0276, +0.0039]  sign 20/24 (83%)
+  mutation effect, truncated         median -0.0078  IQR [-0.0091, -0.0058]  range [-0.0276, +0.0039]  sign 21/24 (88%)
+  truncation effect, WT              median +0.0000  IQR [+0.0000, +0.0011]  range [-0.0920, +0.1295]  sign 4/24 (17%)
+  truncation effect, A53T            median +0.0000  IQR [-0.0000, +0.0000]  range [-0.0920, +0.1236]  sign 6/24 (25%)
+  INTERACTION contrast I = D_trunc - D_full median +0.0000  IQR [+0.0000, +0.0000]  range [-0.0077, +0.0000]  sign 4/24 (17%)
+
+[4] MANDATORY COMPANION DIAGNOSTIC - per-residue A3D at residue 53
+  WT_full      residue 53 mean +0.9432  SD 0.4867
+  A53T_full    residue 53 mean +0.8429  SD 0.4723
+  WT_1-103     residue 53 mean +0.9847  SD 0.4785
+  A53T_1-103   residue 53 mean +0.8736  SD 0.4686
+  res53 A53T-WT, full-length         median -0.1289  IQR [-0.1294, -0.0502]  range [-0.2267, +0.0082]  sign 21/24 (88%)
+  res53 A53T-WT, truncated           median -0.1289  IQR [-0.1294, -0.1011]  range [-0.2267, +0.0000]  sign 23/24 (96%)
+  largest |A53T-WT| residues (full-length): 53(-0.100), 52(-0.056), 54(-0.050), 55(-0.036), 51(-0.027), 56(-0.021), 37(-0.014), 50(-0.012)
+
+[5] A4D pH CROSSOVER (H2) - shared-window mean over 45-95 at pH 5.0 and 7.5
+  pH 5.0:  WT_full=+0.0814   A53T_full=+0.0540   WT_1-103=+0.0642   A53T_1-103=+0.0349
+  pH 7.5:  WT_full=+0.1531   A53T_full=+0.1254   WT_1-103=+0.1634   A53T_1-103=+0.1320
+  --- paired per-conformer contrasts, pH 5.0 (n=8) ---
+  mutation effect, full-length       median -0.0287  IQR [-0.0340, -0.0235]  range [-0.0461, -0.0042]  sign 8/8 (100%)
+  mutation effect, truncated         median -0.0299  IQR [-0.0333, -0.0218]  range [-0.0444, -0.0195]  sign 8/8 (100%)
+  truncation effect, WT              median -0.0040  IQR [-0.0104, +0.0011]  range [-0.1981, +0.0938]  sign 5/8 (62%)
+  truncation effect, A53T            median -0.0070  IQR [-0.0144, -0.0000]  range [-0.1950, +0.0915]  sign 6/8 (75%)
+  INTERACTION contrast I = D_trunc - D_full median -0.0015  IQR [-0.0032, +0.0021]  range [-0.0152, +0.0066]  sign 5/8 (62%)
+  --- paired per-conformer contrasts, pH 7.5 (n=8) ---
+  mutation effect, full-length       median -0.0291  IQR [-0.0325, -0.0251]  range [-0.0440, -0.0038]  sign 8/8 (100%)
+  mutation effect, truncated         median -0.0314  IQR [-0.0333, -0.0279]  range [-0.0508, -0.0170]  sign 8/8 (100%)
+  truncation effect, WT              median +0.0112  IQR [-0.0008, +0.0263]  range [-0.0705, +0.0797]  sign 6/8 (75%)
+  truncation effect, A53T            median +0.0065  IQR [-0.0041, +0.0178]  range [-0.0662, +0.0777]  sign 4/8 (50%)
+  INTERACTION contrast I = D_trunc - D_full median -0.0036  IQR [-0.0045, -0.0015]  range [-0.0132, +0.0042]  sign 6/8 (75%)
+
+[6] ANALYSIS TABLE - 272 rows
+  unit_type counts: {'conformer': 256, 'sequence': 16}
+  unit_type=conformer -> DESCRIPTIVE ONLY. unit_type=sequence -> point estimate, no spread.
+  No p-values are reported anywhere in this analysis, by pre-registration.

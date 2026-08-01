@@ -1,0 +1,21 @@
+{
+  "script_version": "v2.2",
+  "base": "https://biocomp.chem.uw.edu.pl/a4d",
+  "ph": true,
+  "ph_value": "series (server returns a 4.0-9.0 grid)",
+  "foldx": false,
+  "dynamic": false,
+  "submission": "MANUAL via A4D web form (REST userinput endpoint broken)",
+  "tracking_csv": "/Users/evamoon/Desktop/asyn_project/02_predictions/a4d_submissions.csv",
+  "construct": "A53T_1-103",
+  "jobs": {
+    "c0001": "75a44b9ef7a2192",
+    "c0073": "160509eea025331",
+    "c0145": "ee3502a4ab38322",
+    "c0217": "c672d067295bfa9",
+    "c0289": "46d08f6ad6ca802",
+    "c0361": "88734038db3cae",
+    "c0433": "e237f97d88298fc",
+    "c0505": "bc2496974fb593"
+  }
+}
