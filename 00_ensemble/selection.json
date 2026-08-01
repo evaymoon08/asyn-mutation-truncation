@@ -1,0 +1,31 @@
+{
+  "total": 576,
+  "stride": 24,
+  "n_keep": 24,
+  "selected": [
+    "c0001.pdb",
+    "c0025.pdb",
+    "c0049.pdb",
+    "c0073.pdb",
+    "c0097.pdb",
+    "c0121.pdb",
+    "c0145.pdb",
+    "c0169.pdb",
+    "c0193.pdb",
+    "c0217.pdb",
+    "c0241.pdb",
+    "c0265.pdb",
+    "c0289.pdb",
+    "c0313.pdb",
+    "c0337.pdb",
+    "c0361.pdb",
+    "c0385.pdb",
+    "c0409.pdb",
+    "c0433.pdb",
+    "c0457.pdb",
+    "c0481.pdb",
+    "c0505.pdb",
+    "c0529.pdb",
+    "c0553.pdb"
+  ]
+}
