@@ -1,0 +1,12 @@
+{
+  "script_version": "v2.2",
+  "base": "https://biocomp.chem.uw.edu.pl/A3D2",
+  "ph": false,
+  "ph_value": null,
+  "foldx": false,
+  "dynamic": false,
+  "distance": "server default (recorded at collect time)",
+  "submitted_utc": "2026-08-03T01:24:11Z",
+  "indir": "/Users/evamoon/Desktop/asyn_project/01_constructs/WT_1-119",
+  "jobs": {}
+}

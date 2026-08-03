@@ -1,0 +1,19 @@
+FoldX Pro (2025)
+by the FoldX Consortium 
+Jesper Borg, Frederic Rousseau, Joost Schymkowitz,
+Luis Serrano and Francois Stricher
+------------------------------------------------------
+
+PDB file analysed: batch
+Output type: BuildModel
+Pdb	total energy	Backbone Hbond	Sidechain Hbond	Van der Waals	Electrostatics	Solvation Polar	Solvation Hydrophobic	Van der Waals clashes	entropy sidechain	entropy mainchain	sloop_entropy	mloop_entropy	cis_bond	torsional clash	backbone clash	helix dipole	water bridge	disulfide	electrostatic kon	partial covalent bonds	energy Ionisation	Entropy Complex
+2N0A_Repair_1_0.pdb	1413.66	-695.18	-220.657	-849.299	15.5284	1310.25	-1064.68	186.143	431.28	2182.9	0	0	0	98.3713	437.862	0	0	0	17.8669	0	1.14388	0
+2N0A_Repair_1_1.pdb	1413.83	-695.174	-220.657	-849.175	15.5284	1310.29	-1064.49	186.061	431.472	2183.23	0	0	0	97.7454	437.858	0	0	0	17.8669	0	1.13918	0
+2N0A_Repair_1_2.pdb	1413.71	-695.174	-220.657	-849.296	15.5284	1310.48	-1064.64	186.058	431.498	2182.9	0	0	0	98.002	437.858	0	0	0	17.8669	0	1.13905	0
+2N0A_Repair_1_3.pdb	1413.7	-695.174	-220.657	-849.294	15.5284	1310.47	-1064.63	186.071	431.498	2182.9	0	0	0	97.9904	437.858	0	0	0	17.8669	0	1.13915	0
+2N0A_Repair_1_4.pdb	1413.71	-695.177	-220.657	-849.291	15.5284	1310.52	-1064.59	186.097	431.28	2182.9	0	0	0	98.091	437.861	0	0	0	17.8669	0	1.14095	0
+WT_2N0A_Repair_1_0.pdb	1419.46	-694.866	-220.657	-843.254	15.5284	1299.37	-1058.17	186.093	428.187	2191.61	0	0	0	96.6157	437.858	0	0	0	17.8669	0	1.14002	0
+WT_2N0A_Repair_1_1.pdb	1419.63	-694.86	-220.657	-843.14	15.5284	1299.3	-1058.02	186.061	428.171	2191.94	0	0	0	96.2952	437.858	0	0	0	17.8669	0	1.13918	0
+WT_2N0A_Repair_1_2.pdb	1419.51	-694.859	-220.657	-843.249	15.5284	1299.44	-1058.17	186.058	428.188	2191.61	0	0	0	96.6046	437.858	0	0	0	17.8669	0	1.13905	0
+WT_2N0A_Repair_1_3.pdb	1419.52	-694.86	-220.657	-843.25	15.5284	1299.44	-1058.17	186.071	428.188	2191.61	0	0	0	96.6041	437.858	0	0	0	17.8669	0	1.13915	0
+WT_2N0A_Repair_1_4.pdb	1419.54	-694.861	-220.657	-843.271	15.5284	1299.48	-1058.19	186.058	428.188	2191.61	0	0	0	96.6461	437.858	0	0	0	17.8669	0	1.13928	0

@@ -1,0 +1,14 @@
+FoldX Pro (2025)
+by the FoldX Consortium 
+Jesper Borg, Frederic Rousseau, Joost Schymkowitz,
+Luis Serrano and Francois Stricher
+------------------------------------------------------
+
+PDB file analysed: batch
+Output type: BuildModel
+Pdb	total energy	Backbone Hbond	Sidechain Hbond	Van der Waals	Electrostatics	Solvation Polar	Solvation Hydrophobic	Van der Waals clashes	entropy sidechain	entropy mainchain	sloop_entropy	mloop_entropy	cis_bond	torsional clash	backbone clash	helix dipole	water bridge	disulfide	electrostatic kon	partial covalent bonds	energy Ionisation	Entropy Complex
+2N0A_core_Repair_1_0.pdb	-5.74073	-0.321531	1.42109e-14	-5.94841	0	10.844	-6.29065	0.109551	3.07634	-8.694	0	0	0	1.4831	0.00546933	0	0	0	1.42109e-14	0	0.000832659	0
+2N0A_core_Repair_1_1.pdb	-5.60951	-0.313645	0	-6.00889	0	10.9523	-6.44078	0	3.50369	-8.7084	0	0	0	1.40618	0	0	0	0	0	0	0	0
+2N0A_core_Repair_1_2.pdb	-5.62832	-0.314267	0	-6.00897	0	10.9486	-6.44266	4.14552e-05	3.50328	-8.70831	0	0	0	1.39396	0	0	0	0	0	0	0	0
+2N0A_core_Repair_1_3.pdb	-5.70898	-0.315406	-1.42109e-14	-5.91888	-1.40332e-13	10.9534	-6.24989	0.00508739	3.07789	-8.69343	0	0	0	1.43186	0.00514205	0	0	0	3.55271e-15	0	0.000377295	0
+2N0A_core_Repair_1_4.pdb	-5.62786	-0.312409	0	-6.00779	0	10.9453	-6.44109	2.22322e-05	3.50312	-8.70839	0	0	0	1.39335	0	0	0	0	0	0	0	0

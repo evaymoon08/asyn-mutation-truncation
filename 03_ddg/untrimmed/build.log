@@ -1,0 +1,107 @@
+********************************************
+***                                      ***
+***             FoldX Pro (c)            ***
+***                                      ***
+***     code by the FoldX Consortium     ***
+***                                      ***
+***     Jesper Borg, Frederic Rousseau   ***
+***    Joost Schymkowitz, Luis Serrano   ***
+***    Peter Vanhee, Erik Verschueren    ***
+***     Lies Baeten, Francois Stricher   ***
+***          and Javier Delgado          ***
+*** and any other of the 9! permutations ***
+***   based on an original concept by    ***
+***   Raphael Guerois and Luis Serrano   ***
+********************************************
+
+1 models read: 2N0A_Repair.pdb
+1 models read: 2N0A_Repair.pdb
+
+BackHbond       =               -694.87
+SideHbond       =               -220.66
+Energy_VdW      =               -843.13
+Electro         =               15.53
+Energy_SolvP    =               1299.31
+Energy_SolvH    =               -1058.00
+Energy_vdwclash =               186.10
+energy_torsion  =               96.32
+backbone_vdwclash=              437.86
+Entropy_sidec   =               428.17
+Entropy_mainc   =               2191.94
+water bonds     =               0.00
+helix dipole    =               0.00
+loop_entropy    =               0.00
+cis_bond        =               0.00
+disulfide       =               0.00
+kn electrostatic=               17.87
+partial covalent interactions = 0.00
+Energy_Ionisation =             1.14
+Entropy Complex =               0.00
+-----------------------------------------------------------
+Total          = 				  1419.71
+
+Starting BuildModel
+Reading AA53T,AB53T,AC53T,AD53T,AE53T,AF53T,AG53T,AH53T,AI53T,AJ53T;
+Residue to Mutate ALAA53 has residue index 52
+Residue to Mutate ALAB53 has residue index 192
+Residue to Mutate ALAC53 has residue index 332
+Residue to Mutate ALAD53 has residue index 472
+Residue to Mutate ALAE53 has residue index 612
+Residue to Mutate ALAF53 has residue index 752
+Residue to Mutate ALAG53 has residue index 892
+Residue to Mutate ALAH53 has residue index 1032
+Residue to Mutate ALAI53 has residue index 1172
+Residue to Mutate ALAJ53 has residue index 1312
+Mutating residue = ALAA53 into THR
+Mutating residue = ALAB53 into THR
+Mutating residue = ALAC53 into THR
+Mutating residue = ALAD53 into THR
+Mutating residue = ALAE53 into THR
+Mutating residue = ALAF53 into THR
+Mutating residue = ALAG53 into THR
+Mutating residue = ALAH53 into THR
+Mutating residue = ALAI53 into THR
+Mutating residue = ALAJ53 into THR
+Mutating residue = ALAA53 into THR
+Mutating residue = ALAB53 into THR
+Mutating residue = ALAC53 into THR
+Mutating residue = ALAD53 into THR
+Mutating residue = ALAE53 into THR
+Mutating residue = ALAF53 into THR
+Mutating residue = ALAG53 into THR
+Mutating residue = ALAH53 into THR
+Mutating residue = ALAI53 into THR
+Mutating residue = ALAJ53 into THR
+Mutating residue = ALAA53 into THR
+Mutating residue = ALAB53 into THR
+Mutating residue = ALAC53 into THR
+Mutating residue = ALAD53 into THR
+Mutating residue = ALAE53 into THR
+Mutating residue = ALAF53 into THR
+Mutating residue = ALAG53 into THR
+Mutating residue = ALAH53 into THR
+Mutating residue = ALAI53 into THR
+Mutating residue = ALAJ53 into THR
+Mutating residue = ALAA53 into THR
+Mutating residue = ALAB53 into THR
+Mutating residue = ALAC53 into THR
+Mutating residue = ALAD53 into THR
+Mutating residue = ALAE53 into THR
+Mutating residue = ALAF53 into THR
+Mutating residue = ALAG53 into THR
+Mutating residue = ALAH53 into THR
+Mutating residue = ALAI53 into THR
+Mutating residue = ALAJ53 into THR
+Mutating residue = ALAA53 into THR
+Mutating residue = ALAB53 into THR
+Mutating residue = ALAC53 into THR
+Mutating residue = ALAD53 into THR
+Mutating residue = ALAE53 into THR
+Mutating residue = ALAF53 into THR
+Mutating residue = ALAG53 into THR
+Mutating residue = ALAH53 into THR
+Mutating residue = ALAI53 into THR
+Mutating residue = ALAJ53 into THR
+Your file run OK
+End time of FoldX: Mon Aug  3 13:33:29 2026
+Total time spend: 5.52 seconds.

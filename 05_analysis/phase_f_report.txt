@@ -1,0 +1,117 @@
+==========================================================================
+PHASE F - analysis and statistics (protocol section 8)
+==========================================================================
+
+[F1] WHAT ANALYSIS IS LICENSED BY WHAT DATA (8.1)
+  unit_type=conformer  rows=256  readouts=['A3D_45_90', 'A3D_45_95', 'A4D_45_95']
+      NOT independent - one conformational distribution. Descriptive only: median, IQR, range, sign-consistency.
+  unit_type=sequence   rows=16   readouts=['CamSol_sol_45_95', 'TANGO_agg_45_95']
+      NOT independent - one value per construct. Point estimates only. No spread, no error bars.
+  unit_type=foldx_run  rows=0    readouts=-
+      Stochastic repeats of ONE calculation. Mean +/- SD across runs, described as such.
+  unit_type=md_seed    rows=0    readouts=-
+      Independent - inferential analysis permitted (8.3).
+
+[F1b] INFERENTIAL-TEST GUARD (8.2)
+  REFUSED. No md_seed rows exist, so no inferential test is licensed
+  anywhere in this study. Molecular dynamics was dropped (see
+  99_deviations.md), so section 8.3 does not execute.
+  NO P-VALUE IS REPORTED ANYWHERE IN THIS ANALYSIS.
+  This is the correct outcome, not a failure - see 1.6.
+
+[F2] DESCRIPTIVE ANALYSIS - A3D primary readout, paired per conformer
+  mutation | full-length
+      median -0.0071   IQR [-0.0082, -0.0036]   range [-0.0249, +0.0036]
+      sign-consistency 20/24 (83%)
+      split 4 positive / 20 negative / 0 exactly zero
+  mutation | truncated
+      median -0.0071   IQR [-0.0082, -0.0052]   range [-0.0249, +0.0036]
+      sign-consistency 21/24 (88%)
+      split 3 positive / 21 negative / 0 exactly zero
+  truncation | WT
+      median +0.0000   IQR [+0.0000, +0.0102]   range [-0.1040, +0.1168]
+      sign-consistency undefined (median is exactly zero)
+      split 11 positive / 5 negative / 8 exactly zero
+  truncation | A53T
+      median +0.0000   IQR [-0.0015, +0.0102]   range [-0.1040, +0.1115]
+      sign-consistency undefined (median is exactly zero)
+      split 9 positive / 7 negative / 8 exactly zero
+  INTERACTION contrast
+      median +0.0000   IQR [-0.0000, +0.0000]   range [-0.0069, +0.0000]
+      sign-consistency undefined (median is exactly zero)
+      split 2 positive / 3 negative / 19 exactly zero
+
+[F2b] SEQUENCE-LEVEL READOUTS - point estimates, no spread by definition
+  TANGO_agg_45_95
+      pH 5.0  A53T  full  +8.1410
+      pH 5.0  WT    full  +8.2325
+      pH 5.0  A53T  trunc +8.0386
+      pH 5.0  WT    trunc +8.1452
+      pH 7.4  A53T  full  +8.3849
+      pH 7.4  WT    full  +8.5919
+      pH 7.4  A53T  trunc +8.3763
+      pH 7.4  WT    trunc +8.5820
+  CamSol_sol_45_95
+      pH 5.0  A53T  full  -0.4656
+      pH 5.0  WT    full  -0.4546
+      pH 5.0  A53T  trunc -0.4656
+      pH 5.0  WT    trunc -0.4546
+      pH 7.0  A53T  full  -0.4744
+      pH 7.0  WT    full  -0.4635
+      pH 7.0  A53T  trunc -0.4744
+      pH 7.0  WT    trunc -0.4635
+
+[F2c] NET CHARGE - truncation covariate ONLY (0.4 item 2, 4.5)
+  Never an interaction readout: Ala and Thr are both neutral, so A53T
+  changes net charge by exactly zero and its interaction term is
+  identically zero BY CONSTRUCTION - which would look like a real null.
+      WT_full      pH7.4  -9.168   pH5.0  -5.105   D+E 24  K+R 15
+      A53T_full    pH7.4  -9.168   pH5.0  -5.105   D+E 24  K+R 15
+      WT_1-103     pH7.4  +4.830   pH5.0  +7.214   D+E 10  K+R 15
+      A53T_1-103   pH7.4  +4.830   pH5.0  +7.214   D+E 10  K+R 15
+
+[F2d] FIBRIL Delta-Delta-G - mutation-only, secondary (6.4)
+      trimmed core 38-97   total -5.663  SD 0.052  per chain -0.566 kcal/mol
+      untrimmed 1-140      total -5.807  SD 0.011  per chain -0.581 kcal/mol  (cross-check)
+      per-chain difference 0.014 kcal/mol
+      Mean +/- SD across 5 stochastic repeats of ONE calculation.
+      PERMITTED CLAIM: A53T alters predicted fibril-core stability by
+      -0.57 kcal/mol per protofilament subunit.
+      NOT PERMITTED: anything about truncation, or any interaction term.
+
+[F5-checks] MANDATED DIAGNOSTICS FOR A MISSING TRUNCATION EFFECT (8.5)
+  8.5 says an absent truncation main effect means 'suspect a pipeline
+  error'. Both checks it names are run here.
+  1. shared window applied?  primary 45-95 inside shared 1-103: PASS
+  2. net charge changed as expected?  swing at pH 7.4 = +13.9986 (expect about +14): PASS
+  Both pass -> the null truncation effect is NOT a pipeline error.
+  See tail_distance.py: the tail contacts the primary window in 20 of
+  24 conformers, but the sign of its effect is conformer-specific and
+  cancels across the ensemble.
+
+[F5] READING THE OUTCOME (8.5)
+  mutation main effect   median -0.0071   sign-consistency 20/24 (83%)
+      -> PRESENT and sign-consistent, direction NEGATIVE.
+      H1 predicted an INCREASE. The data show a decrease. Report the
+      contradiction; TANGO agrees independently.
+  truncation main effect median +0.0000   sign-consistency undefined (median is exactly zero)
+      split 11 positive / 5 negative / 8 exactly zero
+      -> NOT RESOLVABLE on the primary readout. Both pipeline checks
+      above pass, so this is a property of the data, not an error.
+  INTERACTION            median +0.0000   sign-consistency undefined (median is exactly zero)
+      split 2 positive / 3 negative / 19 exactly zero
+      -> INTERACTION NOT INTERPRETABLE.
+      8.5 rows 1 and 2 both require BOTH main effects present. The
+      truncation main effect is not resolvable on this
+      readout, so the interaction contrast built from it cannot be
+      read in either direction.
+      H3 IS NOT TESTED - neither confirmed nor refuted.
+      DO NOT WRITE 'additivity confirmed'. A near-zero interaction
+      here is what you get when one of its two inputs is itself
+      unresolvable; it is not evidence that the effects are additive.
+
+[F4] INTERPRETATION GUARDRAIL - reproduce this sentence in the paper
+  A significant or non-zero interaction here is a molecular-level interaction
+  between a point substitution and a truncation on predicted aggregation
+  behaviour. It is not a pharmacological synergy index (Bliss/Loewe/HSA),
+  which requires dose-response surfaces this design does not generate.

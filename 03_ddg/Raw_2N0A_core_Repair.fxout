@@ -1,0 +1,19 @@
+FoldX Pro (2025)
+by the FoldX Consortium 
+Jesper Borg, Frederic Rousseau, Joost Schymkowitz,
+Luis Serrano and Francois Stricher
+------------------------------------------------------
+
+PDB file analysed: batch
+Output type: BuildModel
+Pdb	total energy	Backbone Hbond	Sidechain Hbond	Van der Waals	Electrostatics	Solvation Polar	Solvation Hydrophobic	Van der Waals clashes	entropy sidechain	entropy mainchain	sloop_entropy	mloop_entropy	cis_bond	torsional clash	backbone clash	helix dipole	water bridge	disulfide	electrostatic kon	partial covalent bonds	energy Ionisation	Entropy Complex
+2N0A_core_Repair_1_0.pdb	365.486	-495.035	-82.5192	-596.556	14.0541	846.98	-768.741	76.7394	236.886	1066.28	0	0	0	52.5713	149.38	0	0	0	13.6889	0	1.13807	0
+2N0A_core_Repair_1_1.pdb	365.611	-495.03	-82.5192	-596.621	14.0541	847.091	-768.899	76.6486	237.313	1066.27	0	0	0	52.4793	149.374	0	0	0	13.6889	0	1.13754	0
+2N0A_core_Repair_1_2.pdb	365.598	-495.03	-82.5192	-596.619	14.0541	847.087	-768.897	76.6476	237.313	1066.27	0	0	0	52.4699	149.374	0	0	0	13.6889	0	1.13749	0
+2N0A_core_Repair_1_3.pdb	365.516	-495.031	-82.5192	-596.528	14.0541	847.09	-768.703	76.6447	236.888	1066.28	0	0	0	52.5134	149.379	0	0	0	13.6889	0	1.13779	0
+2N0A_core_Repair_1_4.pdb	365.613	-495.03	-82.5192	-596.593	14.0541	847.012	-768.846	76.6734	237.312	1066.27	0	0	0	52.4574	149.374	0	0	0	13.6889	0	1.13786	0
+WT_2N0A_core_Repair_1_0.pdb	371.227	-494.714	-82.5192	-590.607	14.0541	836.136	-762.45	76.6298	233.81	1074.97	0	0	0	51.0882	149.374	0	0	0	13.6889	0	1.13724	0
+WT_2N0A_core_Repair_1_1.pdb	371.22	-494.716	-82.5192	-590.612	14.0541	836.139	-762.458	76.6486	233.81	1074.97	0	0	0	51.0731	149.374	0	0	0	13.6889	0	1.13754	0
+WT_2N0A_core_Repair_1_2.pdb	371.226	-494.715	-82.5192	-590.61	14.0541	836.138	-762.455	76.6475	233.81	1074.97	0	0	0	51.076	149.374	0	0	0	13.6889	0	1.13749	0
+WT_2N0A_core_Repair_1_3.pdb	371.225	-494.715	-82.5192	-590.609	14.0541	836.137	-762.453	76.6396	233.81	1074.97	0	0	0	51.0816	149.374	0	0	0	13.6889	0	1.13741	0
+WT_2N0A_core_Repair_1_4.pdb	371.241	-494.718	-82.5192	-590.585	14.0541	836.067	-762.405	76.6734	233.809	1074.97	0	0	0	51.064	149.374	0	0	0	13.6889	0	1.13786	0

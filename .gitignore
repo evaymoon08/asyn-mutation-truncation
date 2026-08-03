@@ -2,4 +2,3 @@ __pycache__/
 .DS_Store
 00_ensemble/PED00024.pdb
 00_ensemble/conformers/
-01_constructs/_foldx_work/
