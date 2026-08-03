@@ -135,6 +135,61 @@ Protocol p. 17 (5.6) — PRE-REGISTRATION AMENDMENT, 2026-08-03
     2x2, and no 1-119 number will be reported as a main effect or interaction of the
     study proper.
 
+Protocol p. 17 (5.6) — CONTINGENCY ON THE 1-119 AMENDMENT, 2026-08-03
+    Recorded so that a commitment made in the amendment above is not silently
+    dropped. The amendment is NOT withdrawn.
+
+    WHAT WAS COMPLETED
+        01_constructs/WT_1-119/    24 files
+        01_constructs/A53T_1-119/  24 files
+        Built by build_1119.py from the same full-length FoldX-repaired constructs
+        used throughout, by the same PyMOL procedure as 3.6. Every file verified to
+        have exactly 119 CA atoms and the correct residue 53 (ALA in WT, THR in
+        A53T). Conformer IDs verified one-to-one across all six construct sets.
+
+    WHAT IS BLOCKED, AND WHY
+        Scoring. The AGGRESCAN server's TLS certificate expired 2026-07-29 (see the
+        certificate entry in this file) and every REST submission fails certificate
+        verification. Both 1-119 job manifests contain 0 jobs; nothing was
+        submitted. The block is external and total: it is not a partial run.
+
+        Certificate verification was NOT disabled to work around it. The results in
+        this study are scientific measurements, and none was retrieved over a
+        channel whose endpoint could not be authenticated. This was a deliberate
+        choice and is stated in the README.
+
+    OPTIONS CONSIDERED AND REJECTED
+        - Manual submission through the web interface by accepting the browser's
+          certificate warning: 48 uploads, reintroducing exactly the settings-drift
+          risk 4.1 warns about, and collection would still fail over the same
+          channel.
+        - AGGRESCAN3D installed locally: the PyPI package is version 1.0.2 and is
+          Python 2 code (SyntaxError on import under Python 3.8). Even installed,
+          1.0.2 is not the A3D 2.0 the server runs, so its output could not be
+          compared against the pre-registered 1-103 results. Version mismatch would
+          confound the cut-site comparison with an implementation change.
+
+    DECISION RULE, fixed now rather than after seeing whether the server returns
+        A. If the certificate is renewed before submission, run the check exactly
+           as pre-registered: submit both 1-119 sets to A3D with the same settings
+           (stability off, dynamic off, distance at server default), collect, and
+           run sensitivity_1119.py. Report against the two agreement criteria
+           already fixed in the amendment above.
+        B. If it is not renewed in time, report the check as ATTEMPTED AND BLOCKED,
+           naming the cause. The built constructs and sensitivity_1119.py are
+           deposited so that any reader can complete it in one pass once the server
+           returns. The 5.6 robustness question is then explicitly OPEN, not
+           answered and not quietly omitted.
+        Under B, no wording anywhere may imply the cut-site robustness question was
+        settled. The manuscript limitation reads: the 1-119 sensitivity check was
+        pre-registered and built but could not be scored because the prediction
+        server was unavailable; robustness of the interaction result to the choice
+        of cut site is untested.
+
+    REVIEW DATE: <set a date before manuscript submission and record the outcome
+    here — either "renewed, ran as option A on <date>" or "not renewed, reported
+    under option B">.
+
 Protocol p. 18 (6.1) — FACTUAL CORRECTION TO THE PROTOCOL, 2026-08-03
     2N0A as deposited contains coordinates for residues 1-140 in ALL TEN chains
     (A-J), with no REMARK 465 missing-residue records. The 6.1 CHECK, which expects
