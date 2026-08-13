@@ -1,8 +1,19 @@
 # Zenodo deposit — Aims 2 and 4
 
-Prepared 2026-08-11, file lists re-verified against the working tree 2026-08-13.
-**Nothing here has been uploaded.** Publishing is yours to do; this file is the
-plan, the file lists, and the description text ready to paste.
+Prepared 2026-08-11 as a plan. **Both deposits were published 2026-08-12 and this
+file is now a record, not a to-do.** Checked against the live Zenodo records
+2026-08-13; the file lists below were also re-verified against the working tree
+on that date.
+
+| deposit | version DOI | published | files |
+|---|---|---|---|
+| 1 — pre-registration | `10.5281/zenodo.21896939` | 2026-08-12 | 4 |
+| 2 — data and code | `10.5281/zenodo.21897062` | 2026-08-12 | 63 |
+
+Both went up as new versions, as planned, and Deposit 1's description carries
+the timing disclosure in its opening paragraph where it belongs. The concept
+DOIs in `README.md` are correct and need no change — see *Verified after
+publication* at the end.
 
 ---
 
@@ -32,6 +43,10 @@ So: **two new versions**, one on each record.
 ---
 
 ## Deposit 1 — new version of `10.5281/zenodo.21738503` (pre-registration)
+
+> **PUBLISHED 2026-08-12** as `10.5281/zenodo.21896939`, version 3 of concept
+> `10.5281/zenodo.21738502`. Four files, exactly as listed below. The timing
+> disclosure leads the description. Nothing outstanding.
 
 ### Files
 
@@ -78,6 +93,26 @@ every version is the point.
 ---
 
 ## Deposit 2 — new version of `10.5281/zenodo.21772425` (data and code)
+
+> **PUBLISHED 2026-08-12** as `10.5281/zenodo.21897062`, latest version of concept
+> `10.5281/zenodo.21772424`. 63 files. The description is the Phase H / Phase J
+> text below, as intended.
+>
+> **Its title is wrong and should be fixed.** The record is titled
+> *"evaymoon08/asyn-mutation-truncation: Phases A–D and F: constructs,
+> predictions, analysis"* — carried over from the v1 record — while its
+> description and all 63 files are Aims 2 and 4. A reader searching for the
+> docking data sees a title claiming Phases A–D and F. The title also embeds the
+> old repository name.
+>
+> Title and description are editable on a published Zenodo record without
+> creating a new version, so this is a metadata edit, not a re-deposit. Suggested:
+> *"Phase H (Aim 2) and Phase J (Aim 4): cathepsin B docking and redox data,
+> code and figures"*.
+>
+> Note also that the files were uploaded flat, without their `05_docking/` and
+> `06_redox/` prefixes, so the paths in the list below describe where they came
+> from rather than how they appear in the record.
 
 ### Files
 
@@ -181,15 +216,38 @@ separate decision from what goes in the deposit.
 - Note that `07_manuscript/figures/` changed in kind, not just in content: the
   script-generated panels were replaced by the seven manuscript JPEGs. A reader
   holding v1 will look for `fig6B_dcat.png` and not find it.
-- Record both new DOIs in `99_logbook.md` and `README.md` afterwards.
+- Record both new version DOIs in `99_logbook.md`. `README.md` does not need
+  them: it cites the concept DOIs, which resolve to the latest version by
+  design, so adding version DOIs there would only go stale.
 
-## Before you publish
+## Verified after publication (2026-08-13)
 
-- [x] `python3 preregister.py --verify` passes — 13 inputs, 2026-08-13
-- [x] `python3 preregister.py --manifest np --verify` passes — 35 inputs, 2026-08-13
-- [x] `python3 05_docking/audit_runs.py` passes — all runs match, 2026-08-13
+- [x] `python3 preregister.py --verify` passes — 13 inputs
+- [x] `python3 preregister.py --manifest np --verify` passes — 35 inputs
+- [x] `python3 05_docking/audit_runs.py` passes — all runs match
 - [x] `shasum -a 256 04_analysis/PREREGISTRATION_NP.md` still reads `9bcc444c…`
-- [ ] the timing disclosure is in Deposit 1's description, near the top
-- [ ] decided whether `05_docking/runs/` goes in (it is not on GitHub either way)
-- [ ] decided whether the `b56b6e9` figure panel data goes in
-- [ ] figure 6 re-exported, or its 300 dpi / 1500 px accepted as final
+- [x] the timing disclosure leads Deposit 1's description — confirmed on the live
+      record `21896939`
+- [x] **the README DOIs are right.** `10.5281/zenodo.21738502` and
+      `10.5281/zenodo.21772424` are the two *concept* DOIs, confirmed against the
+      Zenodo API: each resolves to the latest version of its series, which is what
+      "cite the concept DOI" asks for. `…21738503` and `…21772425`, cited in the
+      deposit headings above, are the *version 1* record IDs — the right thing to
+      name when creating a new version, and not a contradiction.
+
+## Still open
+
+- [ ] **Deposit 2's title** still says "Phases A–D and F" over Aims 2/4 content.
+      Metadata edit, no new version needed. See the Deposit 2 note above.
+- [ ] `05_docking/runs/` was **not** deposited — 63 files cannot include 1800
+      models. It is not on GitHub either, so the water-refined models are
+      currently nowhere public and the geometry CSVs cannot be independently
+      recomputed. This is the largest remaining gap in the record.
+- [ ] the `b56b6e9` figure panel data was not deposited either; the record has no
+      machine-readable data behind the figures.
+- [ ] figure 6 re-exported, or its 300 dpi / 1500 px accepted as final.
+- [ ] the two version DOIs recorded in `99_logbook.md`. `README.md` needs no
+      change — it cites the concept DOIs, which resolve forward on their own.
+
+Both remaining data gaps would be fixed by one more version of Deposit 2 rather
+than by editing the published record.
