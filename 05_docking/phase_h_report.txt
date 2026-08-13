@@ -1,0 +1,70 @@
+==========================================================================
+PHASE H REPORT - Aim 2, CTSB engagement with alpha-synuclein
+Criteria from 04_analysis/PREREGISTRATION_NP.md, applied mechanically
+==========================================================================
+
+[H4] ENGAGEMENT AT REPORTED CtsB SITES
+  f = attack-competent / measurable d_cat   (threshold 4.0 A)
+  peptide    run      competent  measurable  undefined       f   d_cat min/median/max
+  pep_G14    run 1           44         200          0   0.220   3.39 / 8.96 / 17.29
+  pep_A90    run 2            0         200          0   0.000   4.60 / 8.54 / 11.17
+  pep_N103   run 3            0         200          0   0.000   8.77 / 12.68 / 18.42
+  pep_SCR    run 4           15         200          0   0.075   3.30 / 5.98 / 15.48
+
+  min(f at CtsB sites)  = 0.000   (pep_A90)
+  max(f at controls)    = 0.075   (pep_SCR)
+  separation            = -0.075   (pre-registered margin >= +0.20)
+
+  per-site margin against the best control:
+    pep_G14    0.220 - 0.075 = +0.145   does NOT clear the 0.2 margin
+    pep_A90    0.000 - 0.075 = -0.075   does NOT clear the 0.2 margin
+
+  VERDICT
+    H4 NOT SUPPORTED.
+      - neither CtsB site clears the pre-registered 0.20 margin
+      - control pep_N103 (f=0.000) equals or exceeds pep_A90
+      - control pep_SCR (f=0.075) equals or exceeds pep_A90
+    Pre-registered reading: this is a real negative and is reported
+    as one. It is evidence that information-driven docking with
+    active-site restraints cannot discriminate these sites in this
+    system. No hypothesis is reworded.
+
+[RUN 5] BINDING vs CATALYSIS - C29A read on d_cat_cb
+  Not a test of H4. Contributes no f. Distribution only, no threshold.
+    run 2  CTSB_wt  + pep_A90    d_cat_cb  6.37 / 9.72 / 10.91  A
+    run 5  CTSB_C29A + pep_A90   d_cat_cb  5.75 / 9.35 / 11.09  A
+    run 5 d_cat: undefined in 200/200 models, BY CONSTRUCTION
+      (no SG in C29A; this is the expected result, not a failure,
+       and is never tabulated as 'not engaged')
+
+[H5] OCCLUDING-LOOP ANCHORING - pep_CT only
+  anchored = d_ct <= 4.0 A to a His110/His111 nitrogen
+    run 6  His110/111 = HIS+   anchored 148/200  f = 0.740
+    run 7  His110/111 = HISE   anchored 72/200  f = 0.360
+    difference (HIS+ - HISE) = +0.380
+
+  VERDICT
+    H5 SUPPORTED.
+    This is a STRUCTURAL result. The functional exo/endopeptidase pH
+    switch is disputed in the literature and is NOT claimed. Run 7 held
+    the other six histidines at HIS+, so it is a LOCAL protonation
+    change at the occluding loop, not a global pH 7.4 model.
+
+[E1/E2] EXPLORATORY - A53 at P2 of the CtsB site T54/V55
+  Declared exploratory in 99_deviations.md BEFORE submission.
+  Tests NO hypothesis. No support criterion, no threshold, no predicted
+  direction. Reported whatever it shows.
+    E1  pep_T54_WT   (P2 = Ala53)     41/200  f=0.205   d_cat 3.42 / 5.08 / 12.89
+    E2  pep_T54_A53T (P2 = Thr53)      2/200  f=0.010   d_cat 3.67 / 7.23 / 14.87
+    Permitted claim: the docked geometry of the two peptides was
+    compared descriptively. NOT permitted: that A53T alters cathepsin B
+    cleavage - nothing here measures cleavage - or that this bears on
+    any pre-registered hypothesis.
+
+[NOTES ON THE READOUT]
+  - n = 200 water-refined models per run, uniform across all nine.
+    The pre-registered value was 400; see 99_deviations.md.
+  - d_ct is interpretable for pep_CT ONLY. The internal peptides'
+    C-termini are truncation artefacts and their d_ct values, though
+    present in the CSVs, are not reported or interpreted.
+  - No p-value anywhere. unit_type = docking_model.

@@ -1,0 +1,51 @@
+prep_ctsb.py  run 2026-08-05T03:13:00+00:00
+input: /Users/evamoon/Desktop/asyn_project/05_docking/structures/1CSB.pdb
+using light chain 'A', heavy chain 'B'
+
+STEP 1  file inventory
+  [PASS] 3876 ATOM lines read
+  note: 594 HETATM lines present; all will be discarded
+  [PASS] chains present ['A', 'B', 'D', 'E']; requested A+B
+
+STEP 2  chain composition
+  light chain A: first 1, last 47, 47 residues
+  heavy chain B: first 50, last 254, 205 residues
+  [PASS] light chain spans 1-47 (mature numbering, Leu1 = first residue)
+  [PASS] heavy chain starts at 50
+  [PASS] heavy chain ends at 254
+  note: 29 zero-occupancy atoms in 4 residue(s)
+  [PASS] zero-occupancy VAL50 (chain B) is not a restrained residue or occluding loop: ['N', 'CA', 'C', 'O', 'CB', 'CG1', 'CG2']
+  [PASS] zero-occupancy SER51 (chain B) is not a restrained residue or occluding loop: ['N', 'CA', 'C', 'O', 'CB', 'OG']
+  [PASS] zero-occupancy THR253 (chain B) is not a restrained residue or occluding loop: ['N', 'CA', 'C', 'O', 'CB', 'OG1', 'CG2']
+  [PASS] zero-occupancy ASP254 (chain B) is not a restrained residue or occluding loop: ['N', 'CA', 'C', 'O', 'CB', 'CG', 'OD1', 'OD2', 'OXT']
+  [PASS] light and heavy residue numbers do not overlap (required: HADDOCK needs unique numbering within one molecule)
+  note: the 47->50 break between chains is the excised maturation dipeptide and is expected
+
+STEP 3  catalytic and occluding-loop landmarks
+  [PASS] light chain residue 22 is ASP (found ASP) - Asp22: salt bridge to His110, holds occluding loop closed
+  [PASS] light chain residue 23 is GLN (found GLN) - Gln23: oxyanion hole
+  [PASS] light chain residue 29 is CYS (found CYS) - Cys29: catalytic nucleophile
+  [PASS] heavy chain residue 110 is HIS (found HIS) - His110: occluding loop, binds substrate C-term carboxylate
+  [PASS] heavy chain residue 111 is HIS (found HIS) - His111: occluding loop, binds substrate C-term carboxylate
+  [PASS] heavy chain residue 116 is ARG (found ARG) - Arg116: salt bridge to Asp224
+  [PASS] heavy chain residue 199 is HIS (found HIS) - His199: catalytic general acid/base
+  [PASS] heavy chain residue 219 is ASN (found ASN) - Asn219: catalytic triad
+  [PASS] heavy chain residue 221 is TRP (found TRP) - Trp221: catalytic site
+  [PASS] heavy chain residue 224 is ASP (found ASP) - Asp224: salt bridge to Arg116
+  [PASS] heavy chain residue 245 is GLU (found GLU) - Glu245: S2 subsite, restrained in every docking run
+
+STEP 4  write wild-type file
+  [PASS] wrote 05_docking/structures/CTSB_wt.pdb: 1938 atoms, 0 altloc atoms dropped
+  [PASS] two TER records written, one per chain (found 2) - without them a downstream tool may bond residue 47 to residue 50 and silently 'repair' the maturation break
+
+STEP 5  build C29A catalytic-null control
+  [PASS] exactly one SG atom removed from Cys29 (removed 1)
+  [PASS] residue 29 in mutant file is ALA (found ALA)
+  [PASS] mutant has exactly one fewer atom than wild type (1937 vs 1938)
+
+STEP 6  output checksums
+  sha256  d7df226634df258219227edc81dc0f6fe6c79e8a8f62ebc35318c6d44ea57123  CTSB_wt.pdb
+  sha256  d5a0d72b039c0d0a0ccb0f8de600aeeb829194f964b790abba69813564c6af3a  CTSB_C29A.pdb
+
+ALL CHECKS PASSED.
+Next: paste the active residues into the HADDOCK 'active residues' field per protocol section H3, and record the checksums above in 99_logbook.md.

@@ -2,3 +2,12 @@ __pycache__/
 .DS_Store
 00_ensemble/PED00024.pdb
 00_ensemble/conformers/
+
+# Phase H raw HADDOCK output. Two reasons, both hard:
+#   *.tgz      nine archives, ~2.2 GB each (~19 GB) — over GitHub's 100 MB file cap
+#   run*/      1800 extracted water-refined models, ~347 MB
+# Every readout used in the analysis is derived into 05_docking/geom_*.csv and
+# explor_geom_*.csv, which ARE tracked, as are the job_params.json files that make
+# each run auditable via audit_runs.py. The models themselves go to Zenodo —
+# see 07_manuscript/ZENODO_DEPOSIT_NOTES.md.
+05_docking/runs/
