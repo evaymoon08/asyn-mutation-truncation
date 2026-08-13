@@ -15,6 +15,20 @@ the timing disclosure in its opening paragraph where it belongs. The concept
 DOIs in `README.md` are correct and need no change — see *Verified after
 publication* at the end.
 
+### Which GitHub tag holds what
+
+The two tags are not interchangeable, and the difference is the figures:
+
+| tag | commit | figures |
+|---|---|---|
+| `v2.0.0` | `1cd59d9` | the 25 script-generated panel files (PNG + CSV + `.pse`); **no** manuscript JPEGs |
+| `v2.1.0` | current `main` | the seven manuscript JPEGs; **no** panel files |
+
+`v2.0.0` was cut before the three commits that removed the panel directories, so
+it is the only public copy of the data behind the figures. Cite `v2.1.0` for the
+manuscript figures and `v2.0.0` for the numbers behind them, until a future
+deposit carries both.
+
 ---
 
 ## The decision to make first
@@ -243,8 +257,11 @@ separate decision from what goes in the deposit.
       models. It is not on GitHub either, so the water-refined models are
       currently nowhere public and the geometry CSVs cannot be independently
       recomputed. This is the largest remaining gap in the record.
-- [ ] the `b56b6e9` figure panel data was not deposited either; the record has no
-      machine-readable data behind the figures.
+- [ ] the `b56b6e9` figure panel data was not deposited, so the Zenodo record has
+      no machine-readable data behind its figures. It is not lost, though: the
+      `v2.0.0` tag predates the three deletion commits, so all 25 panel files are
+      publicly reachable on GitHub at that tag. A reader who wants the numbers
+      behind a figure can get them; they just are not in the deposit.
 - [ ] figure 6 re-exported, or its 300 dpi / 1500 px accepted as final.
 - [ ] the two version DOIs recorded in `99_logbook.md`. `README.md` needs no
       change — it cites the concept DOIs, which resolve forward on their own.
