@@ -1,0 +1,2 @@
+target pH SAL DIEL_EXT DIEL_INT MFLEX_OPT FILE_TYPE
+0.15_80_10_pH5.0_CTSB_wt.collected 5.0 0.15 80 10 PB pdb

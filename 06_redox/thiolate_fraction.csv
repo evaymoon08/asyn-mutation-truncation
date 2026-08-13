@@ -1,0 +1,7 @@
+source,pKa,pH,thiolate_fraction,thiolate_percent,exceeds_90pct
+literature,3.0,5.0,0.990099,99.0099,True
+literature,3.0,7.4,0.99996,99.996,True
+PROPKA,11.23,5.0,1e-06,0.0001,False
+PROPKA,11.23,7.4,0.000148,0.0148,False
+H++,11.731,5.0,0.0,0.0,False
+H++,11.731,7.4,4.7e-05,0.0047,False
