@@ -8,5 +8,30 @@
   "distance": "server default (recorded at collect time)",
   "submitted_utc": "2026-08-03T01:26:36Z",
   "indir": "/Users/evamoon/Desktop/asyn_project/01_constructs/A53T_1-119",
-  "jobs": {}
+  "jobs": {
+    "asyn_A53T_1-119_c0001": "757e4f2b6bf1fd5",
+    "asyn_A53T_1-119_c0025": "4d3d9e839e07bf0",
+    "asyn_A53T_1-119_c0049": "b40f7c2554cc967",
+    "asyn_A53T_1-119_c0073": "68740a7726c898",
+    "asyn_A53T_1-119_c0097": "81d4751e358a1a",
+    "asyn_A53T_1-119_c0121": "2bffddda38c5e80",
+    "asyn_A53T_1-119_c0145": "46464be51feb44d",
+    "asyn_A53T_1-119_c0169": "ccebf0e5b1a1b66",
+    "asyn_A53T_1-119_c0193": "c4c308d0a3478bb",
+    "asyn_A53T_1-119_c0217": "95b8eefb056ad0e",
+    "asyn_A53T_1-119_c0241": "af476a2767a5778",
+    "asyn_A53T_1-119_c0265": "eef2cee5f247450",
+    "asyn_A53T_1-119_c0289": "50732e5e83062e8",
+    "asyn_A53T_1-119_c0313": "5570e9c9a8a12d7",
+    "asyn_A53T_1-119_c0337": "a55bb488b93ae9",
+    "asyn_A53T_1-119_c0361": "fa976aef9b39d8c",
+    "asyn_A53T_1-119_c0385": "68899d8d8d88c55",
+    "asyn_A53T_1-119_c0409": "619c39c6149fb4",
+    "asyn_A53T_1-119_c0433": "e152b837e4dc2c9",
+    "asyn_A53T_1-119_c0457": "ae278d840c14288",
+    "asyn_A53T_1-119_c0481": "c0021710398a724",
+    "asyn_A53T_1-119_c0505": "d06f414fe13132",
+    "asyn_A53T_1-119_c0529": "cbb1971c82ecc7a",
+    "asyn_A53T_1-119_c0553": "dbc698dcd8e8dda"
+  }
 }

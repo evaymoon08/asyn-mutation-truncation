@@ -8,5 +8,30 @@
   "distance": "server default (recorded at collect time)",
   "submitted_utc": "2026-08-03T01:24:11Z",
   "indir": "/Users/evamoon/Desktop/asyn_project/01_constructs/WT_1-119",
-  "jobs": {}
+  "jobs": {
+    "asyn_WT_1-119_c0001": "8085fb46ab5bf64",
+    "asyn_WT_1-119_c0025": "9da77fc27986df1",
+    "asyn_WT_1-119_c0049": "1fef1c4be131fc5",
+    "asyn_WT_1-119_c0073": "948c5111fa80016",
+    "asyn_WT_1-119_c0097": "4fb4661d0d410e6",
+    "asyn_WT_1-119_c0121": "1cb89a77aa4936f",
+    "asyn_WT_1-119_c0145": "6bc3580c6cbedba",
+    "asyn_WT_1-119_c0169": "b249af1c56d481c",
+    "asyn_WT_1-119_c0193": "7764198f3cf884c",
+    "asyn_WT_1-119_c0217": "e72319c070f1d8c",
+    "asyn_WT_1-119_c0241": "5781c69342f35cc",
+    "asyn_WT_1-119_c0265": "925bfd96262c905",
+    "asyn_WT_1-119_c0289": "68e15f746a06a17",
+    "asyn_WT_1-119_c0313": "23cc5b41cd5d964",
+    "asyn_WT_1-119_c0337": "3644a137d1030da",
+    "asyn_WT_1-119_c0361": "9f521ec780d024b",
+    "asyn_WT_1-119_c0385": "1139da0ef55e61",
+    "asyn_WT_1-119_c0409": "8b2b00981059d35",
+    "asyn_WT_1-119_c0433": "ce9649a429d0bd1",
+    "asyn_WT_1-119_c0457": "ee7e887129fe4e7",
+    "asyn_WT_1-119_c0481": "34a74424c54a384",
+    "asyn_WT_1-119_c0505": "bebb33f37097a54",
+    "asyn_WT_1-119_c0529": "107e646f7d4c200",
+    "asyn_WT_1-119_c0553": "63ae9fd186e1705"
+  }
 }

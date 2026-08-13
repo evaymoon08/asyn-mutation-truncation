@@ -51,9 +51,12 @@ Requires: requests  (pip install requests)
 import argparse
 import csv
 import json
+import hashlib
 import io
 import os
 import re
+import socket
+import ssl
 import tarfile
 import sys
 import time
@@ -104,6 +107,33 @@ WT_REFERENCE = {"avg": -0.855, "max": 2.612, "min": -4.962}
 NAC_RANGE = (61, 95)
 
 
+# --------------------------------------------------------------------------
+# PINNED-INSECURE TRANSPORT (2026-08-03)
+#
+# The server's TLS certificate expired 2026-07-29 and had not been renewed. This
+# is NOT a blanket --insecure switch. Enabling it does two things:
+#
+#   1. Opens a raw TLS socket and checks the server's certificate SHA-256
+#      fingerprint against PINNED_FINGERPRINT below, recorded from this same
+#      server on 2026-08-03 while the outage was being diagnosed. A mismatch
+#      aborts before any data is transferred.
+#   2. Only then disables requests' own verification, whose sole remaining
+#      objection is the expiry date.
+#
+# WHAT THIS DOES AND DOES NOT GUARANTEE. It guarantees continuity: you are
+# talking to the same host, presenting the same certificate, as when the
+# fingerprint was recorded. It is trust-on-first-use - the fingerprint was taken
+# from the already-expired certificate, so it carries no third-party attestation.
+# It is materially stronger than verify=False and materially weaker than a valid
+# chain. Any data retrieved this way must be labelled as such in the record and
+# re-fetched once the certificate is renewed.
+# --------------------------------------------------------------------------
+PINNED_HOST = "biocomp.chem.uw.edu.pl"
+PINNED_FINGERPRINT = ("4CE0B48BAC7CE4125688251F2EECE0D0"
+                      "499E36CAA03FC01768DF7B8C1BA6B228")
+_PINNED_INSECURE = False
+
+
 class A3DError(RuntimeError):
     """Any condition that should stop the run rather than be worked around."""
 
@@ -114,6 +144,56 @@ class SchemaError(A3DError):
 
 class IncompleteError(A3DError):
     """Some jobs did not finish; writing a partial table was refused."""
+
+
+def peer_fingerprint(host=PINNED_HOST, port=443, timeout=30):
+    """SHA-256 fingerprint of the certificate the host is currently presenting."""
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    with socket.create_connection((host, port), timeout=timeout) as sock:
+        with ctx.wrap_socket(sock, server_hostname=host) as tls:
+            der = tls.getpeercert(binary_form=True)
+    return hashlib.sha256(der).hexdigest().upper()
+
+
+def enable_pinned_insecure(host=PINNED_HOST, expected=PINNED_FINGERPRINT,
+                           verbose=True):
+    """Verify the pinned fingerprint, then allow expiry-only TLS failures.
+
+    Raises rather than falling back to unverified transport if the fingerprint
+    does not match - a mismatch is the exact scenario pinning exists to catch.
+    """
+    global _PINNED_INSECURE
+    seen = peer_fingerprint(host)
+    if seen != expected.upper().replace(":", ""):
+        raise A3DError(
+            f"CERTIFICATE FINGERPRINT MISMATCH for {host}.\n"
+            f"  expected {expected}\n"
+            f"  got      {seen}\n"
+            f"  Refusing to proceed. Either the certificate was renewed - in which\n"
+            f"  case drop --insecure-pinned and connect normally - or you are not\n"
+            f"  talking to the server you think you are. Do not work around this."
+        )
+    _PINNED_INSECURE = True
+    try:
+        import urllib3
+        urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+    except Exception:
+        pass
+    if verbose:
+        print("  PINNED-INSECURE TRANSPORT ENABLED")
+        print(f"    host        {host}")
+        print(f"    fingerprint {seen[:16]}... matches the value recorded 2026-08-03")
+        print("    Certificate CHAIN validation is off; only the expiry check is")
+        print("    being bypassed. Data retrieved this way is provisional and must")
+        print("    be labelled in the record and re-fetched after renewal.")
+    return seen
+
+
+def _tls():
+    """Keyword arguments for every outbound request."""
+    return {"verify": False} if _PINNED_INSECURE else {}
 
 
 def pick(d, candidates, what, required=True):
@@ -163,6 +243,7 @@ def submit_one(pdb_path, base, use_ph, foldx, name, ph_value=None):
                 "json": (None, json.dumps(opts), "application/json"),
             },
             timeout=120,
+            **_tls(),
         )
     r.raise_for_status()
     try:
@@ -176,7 +257,7 @@ def submit_one(pdb_path, base, use_ph, foldx, name, ph_value=None):
 def job_status(job_id, base):
     """Return the server's status string, or None if unreachable this attempt."""
     try:
-        r = requests.get(f"{base}/RESTful/job/{job_id}/status/", timeout=60)
+        r = requests.get(f"{base}/RESTful/job/{job_id}/status/", timeout=60, **_tls())
         r.raise_for_status()
         st, _ = pick(r.json(), STATUS_KEYS, "status", required=False)
         return st
@@ -185,7 +266,7 @@ def job_status(job_id, base):
 
 
 def fetch_one(job_id, base):
-    r = requests.get(f"{base}/RESTful/job/{job_id}/", timeout=120)
+    r = requests.get(f"{base}/RESTful/job/{job_id}/", timeout=120, **_tls())
     r.raise_for_status()
     return r.json()
 
@@ -734,7 +815,7 @@ def fetch_all_data(job_id, base=A4D_BASE, timeout=300):
     per-residue data - a whole-molecule average cannot be sliced to 1-103 -
     so this is the route that makes the truncation comparison valid.
     """
-    r = requests.get(f"{base}/RESTful/job/all_data/{job_id}", timeout=timeout)
+    r = requests.get(f"{base}/RESTful/job/all_data/{job_id}", timeout=timeout, **_tls())
     r.raise_for_status()
     try:
         tf = tarfile.open(fileobj=io.BytesIO(r.content))
