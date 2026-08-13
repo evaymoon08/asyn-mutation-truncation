@@ -25,8 +25,8 @@ import statistics
 
 PRIMARY = (45, 95)     # pre-registered primary window, unchanged
 SHARED_119 = (1, 119)  # shared window for whole-window comparisons at this cut
-OUT = "05_analysis/sensitivity_1119.txt"
-OUT_CSV = "05_analysis/contrasts_1119.csv"
+OUT = "04_analysis/sensitivity_1119.txt"
+OUT_CSV = "04_analysis/contrasts_1119.csv"
 
 
 def load(construct):
@@ -113,7 +113,7 @@ def main():
             med_t119 = (m, s)
 
     # ---- the 1-103 comparison, read from the Phase C output -----------------
-    ref = "05_analysis/contrasts_A3D.csv"
+    ref = "04_analysis/contrasts_A3D.csv"
     if not os.path.exists(ref):
         raise SystemExit(f"Missing {ref}. Run shared_window.py first.")
     ref_rows = list(csv.DictReader(open(ref)))

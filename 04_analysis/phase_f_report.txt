@@ -3,16 +3,20 @@ PHASE F - analysis and statistics (protocol section 8)
 ==========================================================================
 
 [F1] WHAT ANALYSIS IS LICENSED BY WHAT DATA (8.1)
-  unit_type=conformer  rows=256  readouts=['A3D_45_90', 'A3D_45_95', 'A4D_45_95']
+  unit_type=conformer      rows=256  readouts=['A3D_45_90', 'A3D_45_95', 'A4D_45_95']
       NOT independent - one conformational distribution. Descriptive only: median, IQR, range, sign-consistency.
-  unit_type=sequence   rows=16   readouts=['CamSol_sol_45_95', 'TANGO_agg_45_95']
+  unit_type=sequence       rows=16   readouts=['CamSol_sol_45_95', 'TANGO_agg_45_95']
       NOT independent - one value per construct. Point estimates only. No spread, no error bars.
-  unit_type=foldx_run  rows=0    readouts=-
+  unit_type=foldx_run      rows=0    readouts=-
       Stochastic repeats of ONE calculation. Mean +/- SD across runs, described as such.
-  unit_type=md_seed    rows=0    readouts=-
+  unit_type=md_seed        rows=0    readouts=-
       Independent - inferential analysis permitted (8.3).
+  unit_type=docking_model  rows=0    readouts=-
+      NOT independent - HADDOCK models within one run share a starting structure and a scoring function, and cluster members are near-duplicates. Counts and fractions only.
 
 [F1b] INFERENTIAL-TEST GUARD (8.2)
+  REFUSED explicitly: unit_type=conformer (256 rows) - one conformational distribution, not independent replicates
+  REFUSED explicitly: unit_type=sequence (16 rows) - one value per construct; deterministic calculation
   REFUSED. No md_seed rows exist, so no inferential test is licensed
   anywhere in this study. Molecular dynamics was dropped (see
   99_deviations.md), so section 8.3 does not execute.

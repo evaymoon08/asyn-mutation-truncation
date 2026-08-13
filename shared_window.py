@@ -2,7 +2,7 @@
 """
 shared_window.py - Phase C, the shared-window analysis (protocol section 5).
 
-Implements exactly what 05_analysis/PREREGISTRATION.md commits to, and nothing
+Implements exactly what 04_analysis/PREREGISTRATION.md commits to, and nothing
 else. If you want a different window or a different contrast, that is an
 amendment in 99_deviations.md, not an edit here.
 
@@ -19,7 +19,7 @@ NO P-VALUES (1.6, 8.1). These are deterministic predictors over a conformational
 distribution, not independent experiments. Sign-consistency is the honest
 analogue and is what this script reports.
 
-Outputs, all into 05_analysis/:
+Outputs, all into 04_analysis/:
     analysis_table.csv     long format, one row per value, with unit_type
     contrasts_A3D.csv      per-conformer D_full, D_trunc, I
     diagnostics_res53.csv  per-conformer A3D score at residue 53
@@ -33,8 +33,8 @@ import collections
 import os
 import statistics
 
-PRE_REG = "05_analysis/PREREGISTRATION.md"
-OUTDIR = "05_analysis"
+PRE_REG = "04_analysis/PREREGISTRATION.md"
+OUTDIR = "04_analysis"
 SHARED = (1, 103)
 PRIMARY = (45, 95)      # pre-registered primary window
 SENSITIVITY = (45, 90)  # pre-registered boundary-check window

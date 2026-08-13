@@ -37,8 +37,8 @@ import os
 TAIL = (104, 140)
 WINDOW = (45, 95)
 SRC = "01_constructs/WT_full"
-OUT_SUMMARY = "05_analysis/tail_distance_summary.csv"
-OUT_PERRES = "05_analysis/tail_distance_perres.csv"
+OUT_SUMMARY = "04_analysis/tail_distance_summary.csv"
+OUT_PERRES = "04_analysis/tail_distance_perres.csv"
 
 
 def read_heavy_atoms(path):
@@ -115,7 +115,7 @@ def main():
     if identical is None:
         print("  (A3D tables not found - running as geometry only, no cross-check)")
 
-    os.makedirs("05_analysis", exist_ok=True)
+    os.makedirs("04_analysis", exist_ok=True)
     summary, perres = [], []
     lo_w, hi_w = WINDOW
     lo_t, hi_t = TAIL

@@ -18,8 +18,8 @@ across them answers a question nobody asked while appearing to answer the one
 everybody will assume it answers.
 
 Outputs:
-    05_analysis/phase_f_report.txt          the report
-    05_analysis/analysis_table_full.csv     analysis table extended with the two
+    04_analysis/phase_f_report.txt          the report
+    04_analysis/analysis_table_full.csv     analysis table extended with the two
                                             readouts 8.1 requires but 5.5 omitted
                                             (net charge, fibril ddG)
 
@@ -31,18 +31,57 @@ Usage:  python3 phase_f.py
 import csv
 import os
 import statistics
+import sys
 
-TABLE_IN = "05_analysis/analysis_table.csv"
-TABLE_OUT = "05_analysis/analysis_table_full.csv"
-CONTRASTS = "05_analysis/contrasts_A3D.csv"
+TABLE_IN = "04_analysis/analysis_table.csv"
+TABLE_OUT = "04_analysis/analysis_table_full.csv"
+CONTRASTS = "04_analysis/contrasts_A3D.csv"
 NET_CHARGE = "02_predictions/net_charge.csv"
 DDG_CORE = "03_ddg/Average_2N0A_core_Repair.fxout"
 DDG_UNTRIM = "03_ddg/untrimmed/Average_2N0A_Repair.fxout"
-REPORT = "05_analysis/phase_f_report.txt"
+REPORT = "04_analysis/phase_f_report.txt"
 
 SHARED = (1, 103)
 PRIMARY = (45, 95)
 N_FIBRIL_CHAINS = 10
+
+# ----------------------------------------------------------------------
+# The unit-of-analysis vocabulary. Every unit_type appearing anywhere in the
+# study must be listed here with an explicit ruling. An unlisted unit_type is
+# a hard stop in [F1b] - see the comment there.
+#
+# md_seed is the ONLY licensed unit, and no md_seed row exists anywhere in this
+# study: molecular dynamics was dropped a priori from Aim 1, and the
+# carrier-bilayer aim that would have produced the study's only independent
+# replicates was withdrawn before any work was done (99_deviations.md,
+# 2026-08-05). The refusal below is therefore total, and that is the intended
+# outcome, not a shortfall.
+# ----------------------------------------------------------------------
+VOCABULARY = ("conformer", "sequence", "foldx_run", "md_seed", "docking_model")
+
+LICENSING = {
+    "conformer": "NOT independent - one conformational distribution. "
+                 "Descriptive only: median, IQR, range, sign-consistency.",
+    "sequence":  "NOT independent - one value per construct. "
+                 "Point estimates only. No spread, no error bars.",
+    "foldx_run": "Stochastic repeats of ONE calculation. "
+                 "Mean +/- SD across runs, described as such.",
+    "md_seed":   "Independent - inferential analysis permitted (8.3).",
+    "docking_model":
+                 "NOT independent - HADDOCK models within one run share a "
+                 "starting structure and a scoring function, and cluster "
+                 "members are near-duplicates. Counts and fractions only.",
+}
+
+# Units refused EXPLICITLY, with the reason printed. Anything here is named in
+# the report rather than merely omitted from the licensed list.
+REFUSED = {
+    "conformer": "one conformational distribution, not independent replicates",
+    "sequence": "one value per construct; deterministic calculation",
+    "foldx_run": "stochastic repeats of a single calculation, not replicates",
+    "docking_model": "models within a run share a starting structure and a "
+                     "scoring function; cluster members are near-duplicates",
+}
 
 # Cutoffs used to select an 8.5 outcome row. These are REPORTING CONVENTIONS
 # chosen to make the row selection reproducible; they are not pre-registered
@@ -130,23 +169,34 @@ def main():
     kinds = {}
     for r in rows:
         kinds.setdefault(r["unit_type"], set()).add(r["readout"])
-    licensing = {
-        "conformer": "NOT independent - one conformational distribution. "
-                     "Descriptive only: median, IQR, range, sign-consistency.",
-        "sequence":  "NOT independent - one value per construct. "
-                     "Point estimates only. No spread, no error bars.",
-        "foldx_run": "Stochastic repeats of ONE calculation. "
-                     "Mean +/- SD across runs, described as such.",
-        "md_seed":   "Independent - inferential analysis permitted (8.3).",
-    }
-    for k in ("conformer", "sequence", "foldx_run", "md_seed"):
+    for k in VOCABULARY:
         present = sorted(kinds.get(k, []))
         n = sum(1 for r in rows if r["unit_type"] == k)
-        out(f"  unit_type={k:<10} rows={n:<4} readouts={present if present else '-'}")
-        out(f"      {licensing[k]}")
+        out(f"  unit_type={k:<14} rows={n:<4} readouts={present if present else '-'}")
+        out(f"      {LICENSING[k]}")
 
     # ------------------------------------------------- the 8.2 guard --------
     out("\n[F1b] INFERENTIAL-TEST GUARD (8.2)")
+
+    # A guard that refuses by accident is not a guard. Any unit_type this script
+    # has never been told about is a HARD STOP, not a silent pass: falling
+    # through to a default would license by omission exactly the analysis this
+    # section exists to forbid.
+    unknown = sorted(set(kinds) - set(VOCABULARY))
+    if unknown:
+        out(f"  ABORT. Unrecognised unit_type(s): {unknown}")
+        out("  This script refuses to classify a unit it has not been told about.")
+        out("  Add it to VOCABULARY and LICENSING with an explicit ruling, then")
+        out("  re-run. Do not proceed with an unclassified unit.")
+        os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+        with open(REPORT, "w") as fh:
+            fh.write("\n".join(lines) + "\n")
+        sys.exit(1)
+
+    for k in sorted(set(kinds) & set(REFUSED)):
+        n = sum(1 for r in rows if r["unit_type"] == k)
+        out(f"  REFUSED explicitly: unit_type={k} ({n} rows) - {REFUSED[k]}")
+
     n_md = sum(1 for r in rows if r["unit_type"] == "md_seed")
     if n_md == 0:
         out("  REFUSED. No md_seed rows exist, so no inferential test is licensed")
