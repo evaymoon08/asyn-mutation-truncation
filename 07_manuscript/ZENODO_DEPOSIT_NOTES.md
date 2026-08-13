@@ -1,7 +1,8 @@
 # Zenodo deposit — Aims 2 and 4
 
-Prepared 2026-08-11. **Nothing here has been uploaded.** Publishing is yours to
-do; this file is the plan, the file lists, and the description text ready to paste.
+Prepared 2026-08-11, file lists re-verified against the working tree 2026-08-13.
+**Nothing here has been uploaded.** Publishing is yours to do; this file is the
+plan, the file lists, and the description text ready to paste.
 
 ---
 
@@ -80,20 +81,25 @@ every version is the point.
 
 ### Files
 
+Verified against the working tree on 2026-08-13. Counts are actual file counts.
+
 ```
-05_docking/structures/          24 PDBs: 1CSB, CTSB_wt, CTSB_C29A, 7 peptides × 3 conformers
+05_docking/structures/          25 files: 24 PDBs (1CSB, CTSB_wt, CTSB_C29A,
+                                7 peptides × 3 conformers) + prep_ctsb.log
 05_docking/ensembles/           7 multi-model ensembles as uploaded to HADDOCK
 05_docking/parameters/          10 job_params.json (9 runs + 1 superseded submission)
-05_docking/geom_*.csv           per-model geometry, pre-registered runs
-05_docking/explor_geom_*.csv    per-model geometry, exploratory pair
+05_docking/geom_*.csv           7 files, per-model geometry, pre-registered runs
+05_docking/explor_geom_*.csv    2 files, per-model geometry, exploratory pair
 05_docking/phase_h_report.txt
 05_docking/ctsb_sites.csv
-05_docking/*.py                 ctsb_sites, verify_structures, make_ensembles,
-                                audit_runs, extract_runs, phase_h_report, render_panel_c
-prep_ctsb.py  build_pep_scr.py  dock_geometry.py  figures_np.py  preregister.py
+05_docking/*.py                 8 files: ctsb_sites, verify_structures, make_ensembles,
+                                audit_runs, extract_runs, phase_h_report, render_panel_c,
+                                render_fig6
+prep_ctsb.py  build_pep_scr.py  dock_geometry.py  preregister.py
+figures_np.py  figures_export.py  figures_publication.py
 06_redox/                       CTSB_wt.pka, hpp/, thiolate_fraction.csv/.py,
                                 J4_compatibility_argument.md
-07_manuscript/figures/          fig6A–D, fig7 (CSV + PNG), fig6C .pse
+07_manuscript/figures/          figure_1 … figure_7 .jpeg, the manuscript figures
 ```
 
 **Do not upload the nine `.tgz` archives.** They are ~2.2 GB each, ~19 GB total,
@@ -106,6 +112,33 @@ them first and expect roughly a 5–10× reduction.
 every number in the paper independently recomputable; excluding them keeps the
 record small. My recommendation: include them — the geometry CSVs alone cannot be
 re-derived without the models, and reproducibility is this study's main asset.
+
+This is now more pressing than when it was first written. `05_docking/runs/` is
+in `.gitignore`, so it is **not** on GitHub: the archives are over GitHub's
+100 MB file cap and the extracted models would bloat the repo. Zenodo is
+therefore the only place the models can live. If they are left out of the
+deposit too, they exist nowhere public and the geometry CSVs become unverifiable
+assertions.
+
+**Decide on the figure panel data.** The panels that `07_manuscript/figures/`
+used to hold — `fig6A_sequence_map`, `fig6B_dcat_distributions`,
+`fig6C_per_conformer`, `fig6D_anchoring_H5`, `fig7_thiolate_vs_pH` as CSV + PNG,
+the `.pse` sessions, and the Aim 1 CSVs `fig1`–`fig5` under `04_analysis/figures/`
+— were removed from the working tree and replaced by the seven manuscript JPEGs.
+They are not lost: all 25 files remain in the repository at commit `b56b6e9` and
+extract with
+
+```
+git checkout b56b6e9 -- 04_analysis/figures 07_manuscript/figures figures
+```
+
+My recommendation: extract them into a `figure_data/` folder and deposit them
+alongside the JPEGs. A JPEG is not machine-readable, so without the CSVs no
+reader can recompute a plotted value or replot at a different scale — and every
+number in those panels is derived from data the deposit already contains, which
+makes their absence conspicuous rather than merely inconvenient. Restore them to
+the working tree first if you would rather they live in the repo again; that is a
+separate decision from what goes in the deposit.
 
 ### Description — paste this
 
@@ -141,12 +174,22 @@ re-derived without the models, and reproducibility is this study's main asset.
 - Note the directory renaming in the version description: `05_analysis/` →
   `04_analysis/`, `06_manuscript/` → `07_manuscript/`, contents unchanged, so a
   reader holding v1 can follow it.
+- Note that the GitHub repository was renamed `asyn-mutation-truncation` →
+  `asyn-ceo2-ctsb-in-silico`. GitHub redirects the old URL, but a v1 record
+  citing the old name should say so rather than rely on the redirect outliving
+  the paper.
+- Note that `07_manuscript/figures/` changed in kind, not just in content: the
+  script-generated panels were replaced by the seven manuscript JPEGs. A reader
+  holding v1 will look for `fig6B_dcat.png` and not find it.
 - Record both new DOIs in `99_logbook.md` and `README.md` afterwards.
 
 ## Before you publish
 
-- [ ] `python3 preregister.py --verify` passes
-- [ ] `python3 preregister.py --manifest np --verify` passes
-- [ ] `python3 05_docking/audit_runs.py` passes
-- [ ] `shasum -a 256 04_analysis/PREREGISTRATION_NP.md` still reads `9bcc444c…`
+- [x] `python3 preregister.py --verify` passes — 13 inputs, 2026-08-13
+- [x] `python3 preregister.py --manifest np --verify` passes — 35 inputs, 2026-08-13
+- [x] `python3 05_docking/audit_runs.py` passes — all runs match, 2026-08-13
+- [x] `shasum -a 256 04_analysis/PREREGISTRATION_NP.md` still reads `9bcc444c…`
 - [ ] the timing disclosure is in Deposit 1's description, near the top
+- [ ] decided whether `05_docking/runs/` goes in (it is not on GitHub either way)
+- [ ] decided whether the `b56b6e9` figure panel data goes in
+- [ ] figure 6 re-exported, or its 300 dpi / 1500 px accepted as final
