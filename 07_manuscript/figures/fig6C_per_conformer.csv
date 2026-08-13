@@ -1,0 +1,13 @@
+peptide,starting_conformer,n_models,attack_competent,fraction_within_conformer,median_d_cat
+pep_G14,c0001,12,0,0.000,13.28
+pep_G14,c0217,88,0,0.000,11.36
+pep_G14,c0433,100,44,0.440,4.20
+pep_A90,c0001,0,0,,
+pep_A90,c0217,118,0,0.000,10.55
+pep_A90,c0433,82,0,0.000,7.04
+pep_N103,c0001,29,0,0.000,14.37
+pep_N103,c0217,37,0,0.000,12.51
+pep_N103,c0433,134,0,0.000,12.62
+pep_SCR,c0001,126,14,0.111,5.90
+pep_SCR,c0217,70,0,0.000,6.68
+pep_SCR,c0433,4,1,0.250,5.69

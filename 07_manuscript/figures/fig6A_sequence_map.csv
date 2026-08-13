@@ -1,0 +1,35 @@
+feature,type,start,end,note
+primary readout window,window,45,95,"Aim 1 readout, residues 45-95"
+NAC core,window,61,95,aggregation core
+G7/L8,CtsB site (monomer),7,8,
+G14/V15,CtsB site (monomer),14,15,
+V26/A27,CtsB site (monomer),26,27,
+K34/E35,CtsB site (monomer),34,35,
+G36/V37,CtsB site (monomer),36,37,
+L38/Y39,CtsB site (monomer),38,39,
+K43/T44,CtsB site (monomer),43,44,
+H50/G51,CtsB site (monomer),50,51,inside 45-95
+G51/V52,CtsB site (monomer),51,52,inside 45-95
+T54/V55,CtsB site (monomer),54,55,inside 45-95
+K60/E61,CtsB site (monomer),60,61,inside 45-95
+Q62/V63,CtsB site (monomer),62,63,inside 45-95
+T64/N65,CtsB site (monomer),64,65,inside 45-95
+G73/V74,CtsB site (monomer),73,74,inside 45-95
+A90/A91,CtsB site (monomer),90,91,inside 45-95
+K96/K97,CtsB site (monomer),96,97,
+Q99/L100,CtsB site (monomer),99,100,
+G101/K102,CtsB site (monomer),101,102,
+E114/D115,CtsB site (monomer),114,115,
+E126/M127,CtsB site (monomer),126,127,
+G14/V15,CtsB site (fibril),14,15,
+A19/E20,CtsB site (fibril),19,20,
+E20/K21,CtsB site (fibril),20,21,
+E114/D115,CtsB site (fibril),114,115,
+N122/E123,CtsB site (fibril),122,123,
+G132/Y133,CtsB site (fibril),132,133,
+pep_G14,peptide (pre-registered),11,18,
+pep_A90,peptide (pre-registered),87,94,
+pep_N103,peptide (pre-registered),100,107,
+pep_SCR,peptide (pre-registered),87,94,
+pep_T54_WT,peptide (EXPLORATORY),51,58,
+pep_T54_A53T,peptide (EXPLORATORY),51,58,
