@@ -17,12 +17,30 @@ Usage:  python3 preregister.py
         python3 preregister.py --verify     # re-check hashes against the file
 """
 import argparse
+import glob
 import hashlib
 import os
 import sys
 import time
 
-OUT = "05_analysis/PREREGISTRATION.md"
+OUT = "04_analysis/PREREGISTRATION.md"
+
+# Aims 2 and 4 (Phases H and J). This document is written by hand from the
+# template that accompanies the v2.1 addendum; this script only hashes its
+# inputs and verifies them afterwards. It is a SEPARATE manifest - the Aim 1
+# pre-registration above stays frozen and untouched.
+OUT_NP = "04_analysis/PREREGISTRATION_NP.md"
+
+# Globbed, because the peptide file count depends on how many conformers are
+# extracted (protocol H2.3, default 3 per peptide).
+INPUTS_NP = [
+    "05_docking/structures/*.pdb",
+    "05_docking/ensembles/*.pdb",   # what is actually uploaded to HADDOCK
+    "prep_ctsb.py",                 # produced the enzyme structures
+    "build_pep_scr.py",             # produced pep_SCR
+    "05_docking/make_ensembles.py", # packed the conformers into ensembles
+    "dock_geometry.py",             # will produce the readouts
+]
 
 # Input tables whose contents are frozen by this pre-registration.
 INPUTS = [
@@ -204,7 +222,43 @@ def gather():
     return {p: sha256(p) for p in INPUTS}
 
 
-def verify():
+def gather_np():
+    """
+    Resolve the Aim 2 / Aim 4 inputs. Unlike Aim 1's fixed table list, the
+    Phase H inputs are globbed, because the number of peptide files depends on
+    how many conformers are extracted.
+    """
+    paths = []
+    for pat in INPUTS_NP:
+        hits = sorted(glob.glob(pat))
+        if not hits:
+            raise SystemExit(
+                f"No file matches {pat!r}.\n"
+                "The NP pre-registration freezes the docking inputs, so the\n"
+                "prepared structures and peptides must exist before it is hashed.\n"
+                "Run prep_ctsb.py and build the peptides first (protocol H1-H2)."
+            )
+        paths.extend(hits)
+    return {p: sha256(p) for p in paths}
+
+
+def emit_hashes(which):
+    """
+    Print the hash manifest block for pasting into section 7 of the NP
+    pre-registration. The format matches exactly what verify() parses, so the
+    document stays machine-checkable after it is filled in by hand.
+    """
+    hashes = gather_np() if which == "np" else gather()
+    for p, h in hashes.items():
+        print(f"- `{p}` : {h}")
+    print(f"\n# {len(hashes)} input file(s) hashed {time.strftime('%Y-%m-%d %H:%M:%S %Z')}",
+          file=sys.stderr)
+    print("# Paste the lines above into section 7, then do not edit them.",
+          file=sys.stderr)
+
+
+def verify(out_path=None):
+    OUT = out_path or globals()["OUT"]
     if not os.path.exists(OUT):
         raise SystemExit(f"No pre-registration at {OUT}.")
     recorded = {}
@@ -221,22 +275,43 @@ def verify():
             bad.append(f"{path}: MISSING")
         elif sha256(path) != h:
             bad.append(f"{path}: CHANGED")
-    print(f"Checked {len(recorded)} input table(s) against {OUT}")
+    print(f"Checked {len(recorded)} input file(s) against {OUT}")
     if bad:
         print("\nMISMATCHES:")
         for b in bad:
             print("  ", b)
         sys.exit(1)
-    print("All input tables match the pre-registered hashes.")
+    print("All inputs match the pre-registered hashes.")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true",
                     help="re-check input hashes against an existing pre-registration")
+    ap.add_argument("--manifest", choices=("aim1", "np"), default="aim1",
+                    help="which pre-registration to act on: aim1 (the frozen "
+                         "Phase C document, default) or np (Aims 2 and 4)")
+    ap.add_argument("--emit-hashes", action="store_true",
+                    help="print the hash manifest block for section 7 of the NP "
+                         "pre-registration, in the format --verify parses")
     args = ap.parse_args()
+
+    if args.emit_hashes:
+        return emit_hashes(args.manifest)
+
     if args.verify:
-        return verify()
+        return verify(OUT_NP if args.manifest == "np" else OUT)
+
+    if args.manifest == "np":
+        raise SystemExit(
+            "The Aims 2 and 4 pre-registration is written by hand from\n"
+            "JEI_Protocol_v2.1_Addendum/PREREGISTRATION_NP_template.md, not\n"
+            "generated. This script only hashes and verifies it:\n\n"
+            "  python3 preregister.py --manifest np --emit-hashes   "
+            "# for section 7\n"
+            "  python3 preregister.py --manifest np --verify        "
+            "# to re-check later\n"
+        )
 
     if os.path.exists(OUT):
         raise SystemExit(
