@@ -2,7 +2,6 @@
 
 Protocol reference: §10.4 (Appendix D, literature ground truth); Appendix G items 3 and 4.
 Search performed: **2026-08-03**
-Searcher: Claude (Claude Code session), on behalf of E. Moon.
 
 Literature retrieved via **PubMed** (NCBI E-utilities, through the bio-research PubMed MCP
 server) and **Europe PMC** (REST API, `search` and `citations` endpoints). Europe PMC was
